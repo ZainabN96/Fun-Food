@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    body { background: #0F0A07; }
     .live-dot {
       display: inline-block; width: 8px; height: 8px;
       background: #22C55E; border-radius: 50%;
@@ -55,7 +54,7 @@
     <span style="color:#B09A90;font-size:.82rem">
       <i class="fa-solid fa-user"></i> <span id="admin-username-display">Admin</span>
     </span>
-    <button class="dark-toggle" style="background:#251810;border-color:#3A2820;color:#F5EDE8"><i class="fa-solid fa-moon"></i></button>
+    <button class="dark-toggle" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
     <button id="logout-btn" class="admin-logout">Logout</button>
   </div>
 </nav>
@@ -103,7 +102,7 @@
   </div>
 
   <!-- ORDERS SECTION -->
-  <div style="background:#1C120D;border:1px solid #3A2820;border-radius:var(--r-xl);padding:1.25rem;margin-top:1rem">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.25rem;margin-top:1rem">
     <div class="orders-section-header">
       <h3><i class="fa-solid fa-box-open"></i> All Orders</h3>
     </div>

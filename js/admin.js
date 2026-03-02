@@ -289,11 +289,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const logoutBtn = document.getElementById('logout-btn');
   if (logoutBtn) logoutBtn.addEventListener('click', adminLogout);
 
-  // Dark toggle
-  document.querySelectorAll('.dark-toggle').forEach(btn => {
-    btn.addEventListener('click', () => DarkMode.toggle());
-  });
-
   // Request notifications
   requestNotificationPermission();
 

@@ -27,11 +27,11 @@
       <a href="./contact.html">Contact</a>
     </div>
     <div class="nav-actions">
-      <button class="dark-toggle"><i class="fa-solid fa-moon"></i></button>
+      <button class="dark-toggle" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
       <a href="./cart.html" class="cart-btn">
         <i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count" style="display:none">0</span>
       </a>
-      <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 </nav>
@@ -40,7 +40,7 @@
 <div class="nav-drawer" id="nav-drawer">
   <a href="./index.html"><i class="fa-solid fa-house"></i> Home</a>
   <a href="./menu.html"><i class="fa-solid fa-utensils"></i> Menu</a>
-  <a href="./cart.html"><i class="fa-solid fa-cart-shopping"></i> My Cart</a>
+  <a href="./cart.html"><i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count badge" style="display:none;margin-left:auto">0</span></a>
   <a href="./tracking.html"><i class="fa-solid fa-motorcycle"></i> Track Order</a>
   <a href="./contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
 </div>
@@ -102,9 +102,40 @@
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><i class="fa-solid fa-burger"></i> The Fun Food</div>
+        <p>Serving happiness, one bite at a time. Fast, fresh, and always delicious!</p>
+        <div class="social-links" style="margin-top:1rem">
+          <a href="#" class="social-link fb" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link ig" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="social-link yt" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./menu.html">Menu</a></li>
+          <li><a href="./cart.html">My Cart</a></li>
+          <li><a href="./tracking.html">Track Order</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li>
+          <li><a href="mailto:hello@thefunfood.in"><i class="fa-solid fa-envelope"></i> hello@thefunfood.in</a></li>
+          <li style="color:rgba(255,255,255,.6);font-size:.85rem"><i class="fa-solid fa-location-dot"></i> 123, MG Road, Pune</li>
+          <li style="color:rgba(255,255,255,.6);font-size:.85rem"><i class="fa-solid fa-clock"></i> 9 AM – 11 PM, All Days</li>
+        </ul>
+      </div>
+    </div>
     <div class="footer-bottom">
-      <span>© 2025 The Fun Food.</span>
-      <a href="./index.html">← Go Home</a>
+      <span>© 2025 The Fun Food. All rights reserved.</span>
+      <span><a href="./admin/login.html">Admin Panel</a></span>
     </div>
   </div>
 </footer>

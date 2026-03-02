@@ -162,6 +162,8 @@ function showDeliveredState() {
 /* ─── POLL ORDER STATUS ──────────────────────────────────────── */
 async function fetchOrderStatus() {
   if (!currentOrderId) return;
+  // Skip API call if this order was previously confirmed absent on the server
+  if (localStorage.getItem(`funfood_nf_${currentOrderId}`)) return;
   try {
     const data = await apiCall(`./api/get_order.php?id=${currentOrderId}`);
     if (data.order) {
@@ -170,8 +172,20 @@ async function fetchOrderStatus() {
       saveCurrentOrder({ ...savedOrder, ...data.order });
       renderTrackingPage(data.order);
     }
-  } catch {
-    // Silent fail — we'll retry next poll
+  } catch (err) {
+    if (err.status === 404) {
+      // Remember that this order isn't on the server so we don't keep requesting it
+      localStorage.setItem(`funfood_nf_${currentOrderId}`, '1');
+      stopPolling();
+      // Fall back to localStorage if we have data for this order
+      const localOrder = getCurrentOrder();
+      if (localOrder && localOrder.orderId === currentOrderId) {
+        renderTrackingPage(localOrder);
+      } else {
+        showOrderNotFound();
+      }
+    }
+    // Other errors (network, etc.): silent fail — retry next poll
   }
 }
 
@@ -217,18 +231,32 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  // Show loading state
-  const stepsEl = document.getElementById('progress-steps');
-  if (stepsEl) {
-    stepsEl.innerHTML = STATUS_FLOW.map(() => `
-      <div class="step" style="margin-bottom:1rem">
-        <div class="step-left"><div class="skeleton" style="width:44px;height:44px;border-radius:50%"></div></div>
-        <div class="step-right" style="flex:1">
-          <div class="skeleton" style="height:14px;width:60%;margin-bottom:.4rem"></div>
-          <div class="skeleton" style="height:11px;width:40%"></div>
-        </div>
-      </div>`).join('');
+  // Pre-render from localStorage if we already have data for this order
+  const cachedOrder = getCurrentOrder();
+  const knownMissing = !!localStorage.getItem(`funfood_nf_${currentOrderId}`);
+
+  if (cachedOrder && cachedOrder.orderId === currentOrderId) {
+    renderTrackingPage(cachedOrder);
+  } else if (!knownMissing) {
+    // Show loading skeleton while waiting for API
+    const stepsEl = document.getElementById('progress-steps');
+    if (stepsEl) {
+      stepsEl.innerHTML = STATUS_FLOW.map(() => `
+        <div class="step" style="margin-bottom:1rem">
+          <div class="step-left"><div class="skeleton" style="width:44px;height:44px;border-radius:50%"></div></div>
+          <div class="step-right" style="flex:1">
+            <div class="skeleton" style="height:14px;width:60%;margin-bottom:.4rem"></div>
+            <div class="skeleton" style="height:11px;width:40%"></div>
+          </div>
+        </div>`).join('');
+    }
+  } else {
+    showOrderNotFound();
+    return;
   }
+
+  // Don't poll if the order was previously confirmed absent on the server
+  if (knownMissing) return;
 
   startPolling();
 
