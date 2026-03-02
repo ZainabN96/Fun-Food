@@ -7,6 +7,7 @@
   <title>My Cart — The Fun Food </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
@@ -26,27 +27,27 @@
       <a href="./contact.html">Contact</a>
     </div>
     <div class="nav-actions">
-      <button class="dark-toggle">🌙</button>
+      <button class="dark-toggle"><i class="fa-solid fa-moon"></i></button>
       <a href="./cart.html" class="cart-btn">
-        🛒 Cart <span class="cart-count" style="display:none">0</span>
+        <i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count" style="display:none">0</span>
       </a>
-      <button class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 </nav>
 
 <!-- Mobile Drawer -->
 <div class="nav-drawer" id="nav-drawer">
-  <a href="./index.html"><span>🏠</span> Home</a>
-  <a href="./menu.html"><span>🍽️</span> Menu</a>
-  <a href="./cart.html"><span>🛒</span> My Cart</a>
-  <a href="./tracking.html"><span>🛵</span> Track Order</a>
-  <a href="./contact.html"><span>📞</span> Contact Us</a>
+  <a href="./index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="./menu.html"><i class="fa-solid fa-utensils"></i> Menu</a>
+  <a href="./cart.html"><i class="fa-solid fa-cart-shopping"></i> My Cart</a>
+  <a href="./tracking.html"><i class="fa-solid fa-motorcycle"></i> Track Order</a>
+  <a href="./contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
 </div>
 
 <!-- PAGE HERO -->
 <div class="page-hero">
-  <h1>🛒 My Cart</h1>
+  <h1><i class="fa-solid fa-cart-shopping"></i> My Cart</h1>
   <p id="cart-item-count">Loading...</p>
 </div>
 
@@ -55,10 +56,10 @@
 
   <!-- EMPTY CART STATE -->
   <div id="cart-empty" class="empty-cart" style="display:none">
-    <div class="empty-icon">🛒</div>
+    <div class="empty-icon"><i class="fa-solid fa-cart-shopping"></i></div>
     <h3>Your cart is empty!</h3>
     <p>Add some delicious items to get started</p>
-    <a href="./menu.html" class="btn btn-primary btn-lg">Browse Menu 🍔</a>
+    <a href="./menu.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-utensils"></i> Browse Menu</a>
   </div>
 
   <!-- CART CONTENT -->
@@ -67,14 +68,14 @@
     <div class="cart-items-section">
       <div class="cart-header">
         <h2>Cart Items</h2>
-        <button class="clear-cart-btn" onclick="clearCart()">🗑️ Clear Cart</button>
+        <button class="clear-cart-btn" onclick="clearCart()"><i class="fa-solid fa-trash"></i> Clear Cart</button>
       </div>
 
       <div id="cart-items-list"></div>
 
       <!-- Free delivery hint -->
       <div id="free-delivery-hint" style="display:none;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#16A34A;padding:.6rem 1rem;border-radius:var(--r-sm);font-size:.82rem;font-weight:700;margin-top:.5rem">
-        🚚 Loading...
+        <i class="fa-solid fa-truck"></i> Loading...
       </div>
 
       <!-- Add More Items -->
@@ -93,7 +94,7 @@
 
       <!-- Order Summary -->
       <div class="order-summary">
-        <div class="summary-title">📋 Order Summary</div>
+        <div class="summary-title"><i class="fa-solid fa-receipt"></i> Order Summary</div>
 
         <div class="summary-row">
           <span>Subtotal</span>
@@ -115,7 +116,7 @@
 
       <!-- Delivery Info -->
       <div class="delivery-info">
-        <h3>🚚 Delivery Details</h3>
+        <h3><i class="fa-solid fa-truck"></i> Delivery Details</h3>
         <div class="input-group">
           <label for="customer-name">Your Name *</label>
           <input type="text" id="customer-name" class="form-input" placeholder="Enter your full name" autocomplete="name">
@@ -136,14 +137,14 @@
 
       <!-- Payment Methods -->
       <div class="payment-section">
-        <h3>💳 Payment Method</h3>
+        <h3><i class="fa-solid fa-credit-card"></i> Payment Method</h3>
         <div class="payment-options">
           <div class="payment-option active" data-method="cod" onclick="selectPayment('cod')">
-            <span class="pay-icon">💵</span>
+            <span class="pay-icon"><i class="fa-solid fa-money-bill-wave"></i></span>
             <div class="pay-name">Cash on Delivery</div>
           </div>
           <div class="payment-option" data-method="upi" onclick="selectPayment('upi')">
-            <span class="pay-icon">📱</span>
+            <span class="pay-icon"><i class="fa-brands fa-google-pay"></i></span>
             <div class="pay-name">UPI Payment</div>
           </div>
         </div>
@@ -162,7 +163,7 @@
 
       <!-- Place Order Button -->
       <button id="place-order-btn" class="place-order-btn" onclick="placeOrder()">
-        🛒 Place Order
+        <i class="fa-solid fa-bag-shopping"></i> Place Order
       </button>
 
       <p style="text-align:center;font-size:.75rem;color:var(--text-muted);margin-top:.5rem">
@@ -175,7 +176,7 @@
 <!-- ORDER CONFIRMATION MODAL -->
 <div class="modal-overlay hidden" id="order-modal">
   <div class="modal-card">
-    <div class="modal-success-icon">🎉</div>
+    <div class="modal-success-icon"><i class="fa-solid fa-circle-check"></i></div>
     <h2>Order Placed!</h2>
     <p>Your delicious food is being prepared. Track your order in real-time!</p>
     <div class="modal-order-id" id="modal-order-id">FF000000</div>
@@ -185,7 +186,7 @@
     </p>
     <div class="modal-actions">
       <button id="modal-track-btn" class="btn btn-primary">
-        🛵 Track My Order
+        <i class="fa-solid fa-motorcycle"></i> Track My Order
       </button>
       <button id="modal-close-btn" class="btn btn-ghost" onclick="closeModal()">
         Continue Shopping
@@ -206,14 +207,14 @@
 
 <!-- Bottom Nav -->
 <nav class="bottom-nav">
-  <a href="./index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span> Home</a>
-  <a href="./menu.html" class="bottom-nav-item"><span class="nav-icon">🍽️</span> Menu</a>
+  <a href="./index.html" class="bottom-nav-item"><i class="fa-solid fa-house nav-icon"></i> Home</a>
+  <a href="./menu.html" class="bottom-nav-item"><i class="fa-solid fa-utensils nav-icon"></i> Menu</a>
   <a href="./cart.html" class="bottom-nav-item active bottom-nav-cart">
-    <span class="nav-icon">🛒</span> Cart
+    <i class="fa-solid fa-cart-shopping nav-icon"></i> Cart
     <span class="cart-dot" style="display:none">0</span>
   </a>
-  <a href="./tracking.html" class="bottom-nav-item"><span class="nav-icon">🛵</span> Track</a>
-  <a href="./contact.html" class="bottom-nav-item"><span class="nav-icon">📞</span> Contact</a>
+  <a href="./tracking.html" class="bottom-nav-item"><i class="fa-solid fa-motorcycle nav-icon"></i> Track</a>
+  <a href="./contact.html" class="bottom-nav-item"><i class="fa-solid fa-phone nav-icon"></i> Contact</a>
 </nav>
 
 <!-- Toast -->

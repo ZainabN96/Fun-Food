@@ -15,12 +15,12 @@ function renderCategoryTabs() {
 
   const allTab = `
     <button class="cat-tab active" data-cat="all" onclick="filterCategory('all', this)">
-      🍽️ All
+      <i class="fa-solid fa-utensils"></i> All
     </button>`;
 
   const catTabs = Object.values(MENU_DATA).map(cat => `
     <button class="cat-tab" data-cat="${cat.id}" onclick="filterCategory('${cat.id}', this)">
-      ${cat.icon} ${cat.name}
+      <i class="fa-solid ${cat.icon}"></i> ${cat.name}
     </button>`).join('');
 
   wrap.innerHTML = allTab + catTabs;
@@ -91,7 +91,7 @@ function renderMenu() {
       html += `
         <div class="menu-section animate-on-scroll" id="section-${cat.id}">
           <div class="menu-section-title">
-            <span>${cat.icon}</span> ${cat.name}
+            <i class="fa-solid ${cat.icon}"></i> ${cat.name}
           </div>
           <div class="menu-grid">
             ${itemsWithCat.map(item => generateFoodCard(item)).join('')}
@@ -102,7 +102,7 @@ function renderMenu() {
     if (!hasResults) {
       html = `
         <div style="text-align:center;padding:4rem 1rem">
-          <div style="font-size:4rem;margin-bottom:1rem">🔍</div>
+          <div style="font-size:4rem;margin-bottom:1rem"><i class="fa-solid fa-magnifying-glass"></i></div>
           <h3 style="margin-bottom:.5rem">No items found</h3>
           <p style="color:var(--text-secondary)">Try searching for something else</p>
           <button class="btn btn-outline" style="margin-top:1rem" onclick="clearSearch()">Clear Search</button>
@@ -130,12 +130,12 @@ function showItemDetail(itemId) {
   modal.innerHTML = `
     <div class="modal-card" style="max-width:420px;text-align:left;padding:0;overflow:hidden">
       <div style="background:${item.catBg};height:180px;display:flex;align-items:center;justify-content:center;position:relative">
-        <div style="font-size:6rem">${item.emoji}</div>
+        <div style="font-size:6rem;color:${item.catColor || '#FF4500'}"><i class="fa-solid ${item.faIcon || 'fa-utensils'}"></i></div>
         <button onclick="closeItemModal()" style="position:absolute;top:.75rem;right:.75rem;
           background:rgba(255,255,255,.8);border:none;width:32px;height:32px;border-radius:50%;
-          cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center">✕</button>
+          cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-xmark"></i></button>
         <div class="food-veg-badge ${item.veg ? 'veg' : 'nonveg'}" style="position:absolute;top:.75rem;left:.75rem"></div>
-        ${item.popular ? '<span class="popular-tag" style="position:absolute;bottom:.75rem;left:.75rem">🔥 Popular</span>' : ''}
+        ${item.popular ? '<span class="popular-tag" style="position:absolute;bottom:.75rem;left:.75rem"><i class="fa-solid fa-fire"></i> Popular</span>' : ''}
       </div>
       <div style="padding:1.25rem">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem">

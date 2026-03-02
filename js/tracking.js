@@ -6,11 +6,11 @@
 'use strict';
 
 const STATUS_FLOW = [
-  { key: 'received',   label: 'Order Received',     emoji: '📋', desc: 'Your order has been confirmed',     progress: 10 },
-  { key: 'preparing',  label: 'Preparing Your Food', emoji: '👨‍🍳', desc: 'Our chef is cooking your order',    progress: 35 },
-  { key: 'ready',      label: 'Food is Ready',       emoji: '✅', desc: 'Your order is packed & ready',      progress: 60 },
-  { key: 'delivering', label: 'Out for Delivery',    emoji: '🛵', desc: 'Your rider is on the way',          progress: 85 },
-  { key: 'delivered',  label: 'Delivered!',          emoji: '🎉', desc: 'Enjoy your meal! 😋',              progress: 100 },
+  { key: 'received',   label: 'Order Received',     icon: 'fa-clipboard-list', desc: 'Your order has been confirmed',   progress: 10  },
+  { key: 'preparing',  label: 'Preparing Your Food', icon: 'fa-fire',           desc: 'Our chef is cooking your order',  progress: 35  },
+  { key: 'ready',      label: 'Food is Ready',       icon: 'fa-circle-check',   desc: 'Your order is packed & ready',    progress: 60  },
+  { key: 'delivering', label: 'Out for Delivery',    icon: 'fa-motorcycle',     desc: 'Your rider is on the way',        progress: 85  },
+  { key: 'delivered',  label: 'Delivered!',          icon: 'fa-house',          desc: 'Enjoy your meal!',               progress: 100 },
 ];
 
 let pollInterval = null;
@@ -60,7 +60,11 @@ function renderTrackingPage(order) {
       return `
         <div class="step ${stateClass}">
           <div class="step-left">
-            <div class="step-icon">${isDone ? '✓' : step.emoji}</div>
+            <div class="step-icon">
+              ${isDone
+                ? '<i class="fa-solid fa-check"></i>'
+                : `<i class="fa-solid ${step.icon}"></i>`}
+            </div>
             ${!isLast ? `<div class="step-line"></div>` : ''}
           </div>
           <div class="step-right">
@@ -96,7 +100,7 @@ function renderTrackingPage(order) {
   if (statusBadge) {
     const step = STATUS_FLOW.find(s => s.key === order.status);
     if (step) {
-      statusBadge.textContent = `${step.emoji} ${step.label}`;
+      statusBadge.innerHTML = `<i class="fa-solid ${step.icon}"></i> ${step.label}`;
       statusBadge.style.display = 'inline-block';
     }
   }
@@ -119,10 +123,10 @@ function renderOrderSummary(order) {
 
   summaryEl.innerHTML = `
     <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:.5rem">
-      <div style="font-weight:700;font-size:.9rem;margin-bottom:.75rem">📦 Order Items</div>
+      <div style="font-weight:700;font-size:.9rem;margin-bottom:.75rem"><i class="fa-solid fa-box-open"></i> Order Items</div>
       ${order.items.map(item => `
         <div class="tracking-item">
-          <span>${item.emoji || ''} ${item.name} × ${item.qty}</span>
+          <span>${item.faIcon ? `<i class="fa-solid ${item.faIcon}" style="color:${item.catColor||'#FF4500'}"></i>` : '<i class="fa-solid fa-utensils"></i>'} ${item.name} × ${item.qty}</span>
           <span style="font-weight:700">₹${item.price * item.qty}</span>
         </div>`).join('')}
       <div class="tracking-item" style="border-top:1px dashed var(--border);margin-top:.5rem;padding-top:.5rem">
@@ -139,9 +143,9 @@ function renderOrderSummary(order) {
         <span style="color:var(--primary)">₹${order.total}</span>
       </div>
       <div style="margin-top:.75rem;font-size:.8rem;color:var(--text-secondary)">
-        <span>Payment: ${order.payment === 'cod' ? '💵 Cash on Delivery' : '📱 UPI'}</span>
+        <span>Payment: ${order.payment === 'cod' ? '<i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery' : '<i class="fa-brands fa-google-pay"></i> UPI'}</span>
         <span style="margin:0 .5rem">•</span>
-        <span>📞 ${order.customer?.phone || ''}</span>
+        <span><i class="fa-solid fa-phone"></i> ${order.customer?.phone || ''}</span>
       </div>
     </div>`;
 }
@@ -152,7 +156,7 @@ function showDeliveredState() {
   if (hero) {
     hero.style.background = 'linear-gradient(135deg, #22C55E, #16A34A)';
   }
-  Toast.show('Your order has been delivered! Enjoy your meal! 😋', 'success', 5000);
+  Toast.show('Your order has been delivered! Enjoy your meal!', 'success', 5000);
 }
 
 /* ─── POLL ORDER STATUS ──────────────────────────────────────── */
@@ -186,7 +190,7 @@ function showOrderNotFound() {
   if (!container) return;
   container.innerHTML = `
     <div style="text-align:center;padding:4rem 1rem">
-      <div style="font-size:4rem;margin-bottom:1rem">🔍</div>
+      <div style="font-size:4rem;margin-bottom:1rem"><i class="fa-solid fa-magnifying-glass"></i></div>
       <h3 style="margin-bottom:.5rem">Order Not Found</h3>
       <p style="color:var(--text-secondary);margin-bottom:1.5rem">
         We couldn't find order details. Please check your order ID.

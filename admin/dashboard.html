@@ -7,6 +7,7 @@
   <title>Dashboard — The Fun Food Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <style>
     body { background: #0F0A07; }
@@ -45,16 +46,16 @@
 <!-- ADMIN NAV -->
 <nav class="admin-nav">
   <div class="admin-nav-logo">
-    🍔 Fun Food <span>Admin Panel</span>
+    <i class="fa-solid fa-burger"></i> Fun Food <span>Admin Panel</span>
   </div>
   <div style="display:flex;align-items:center;gap:.75rem">
     <span style="color:#7A6860;font-size:.8rem">
       <span class="live-dot"></span>Live
     </span>
     <span style="color:#B09A90;font-size:.82rem">
-      👤 <span id="admin-username-display">Admin</span>
+      <i class="fa-solid fa-user"></i> <span id="admin-username-display">Admin</span>
     </span>
-    <button class="dark-toggle" style="background:#251810;border-color:#3A2820;color:#F5EDE8">🌙</button>
+    <button class="dark-toggle" style="background:#251810;border-color:#3A2820;color:#F5EDE8"><i class="fa-solid fa-moon"></i></button>
     <button id="logout-btn" class="admin-logout">Logout</button>
   </div>
 </nav>
@@ -72,7 +73,7 @@
         View Website ↗
       </a>
       <button onclick="fetchOrders()" style="background:var(--primary);color:#fff;border:none;padding:.45rem .9rem;border-radius:var(--r-full);font-size:.8rem;cursor:pointer;font-weight:700">
-        🔄 Refresh
+        <i class="fa-solid fa-rotate-right"></i> Refresh
       </button>
     </div>
   </div>
@@ -80,22 +81,22 @@
   <!-- STATS CARDS -->
   <div class="admin-stats">
     <div class="stat-card orders">
-      <div class="stat-card-icon">📋</div>
+      <div class="stat-card-icon"><i class="fa-solid fa-receipt"></i></div>
       <div class="stat-card-value" id="stat-today-orders">—</div>
       <div class="stat-card-label">Today's Orders</div>
     </div>
     <div class="stat-card revenue">
-      <div class="stat-card-icon">💰</div>
+      <div class="stat-card-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
       <div class="stat-card-value" id="stat-today-revenue">—</div>
       <div class="stat-card-label">Today's Revenue</div>
     </div>
     <div class="stat-card pending">
-      <div class="stat-card-icon">⏳</div>
+      <div class="stat-card-icon"><i class="fa-solid fa-hourglass-half"></i></div>
       <div class="stat-card-value" id="stat-pending">—</div>
       <div class="stat-card-label">Pending Orders</div>
     </div>
     <div class="stat-card delivered">
-      <div class="stat-card-icon">✅</div>
+      <div class="stat-card-icon"><i class="fa-solid fa-circle-check"></i></div>
       <div class="stat-card-value" id="stat-delivered">—</div>
       <div class="stat-card-label">Delivered Today</div>
     </div>
@@ -104,23 +105,23 @@
   <!-- ORDERS SECTION -->
   <div style="background:#1C120D;border:1px solid #3A2820;border-radius:var(--r-xl);padding:1.25rem;margin-top:1rem">
     <div class="orders-section-header">
-      <h3>📦 All Orders</h3>
+      <h3><i class="fa-solid fa-box-open"></i> All Orders</h3>
     </div>
 
     <!-- Filter Tabs -->
     <div style="display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-bottom:1rem;padding-bottom:.25rem">
-      <button class="filter-tab active" data-filter="all">🍽️ All</button>
-      <button class="filter-tab" data-filter="received">📋 New</button>
-      <button class="filter-tab" data-filter="preparing">👨‍🍳 Preparing</button>
-      <button class="filter-tab" data-filter="ready">✅ Ready</button>
-      <button class="filter-tab" data-filter="delivering">🛵 Delivering</button>
-      <button class="filter-tab" data-filter="delivered">🎉 Done</button>
+      <button class="filter-tab active" data-filter="all"><i class="fa-solid fa-utensils"></i> All</button>
+      <button class="filter-tab" data-filter="received"><i class="fa-solid fa-clipboard-list"></i> New</button>
+      <button class="filter-tab" data-filter="preparing"><i class="fa-solid fa-fire"></i> Preparing</button>
+      <button class="filter-tab" data-filter="ready"><i class="fa-solid fa-circle-check"></i> Ready</button>
+      <button class="filter-tab" data-filter="delivering"><i class="fa-solid fa-motorcycle"></i> Delivering</button>
+      <button class="filter-tab" data-filter="delivered"><i class="fa-solid fa-house"></i> Done</button>
     </div>
 
     <!-- Orders List -->
     <div id="orders-list">
       <div style="text-align:center;padding:2rem;color:#7A6860">
-        <div style="font-size:2rem;margin-bottom:.5rem">⟳</div>
+        <div style="font-size:2rem;margin-bottom:.5rem"><i class="fa-solid fa-rotate fa-spin"></i></div>
         <p>Loading orders...</p>
       </div>
     </div>

@@ -28,7 +28,7 @@ const Cart = {
       items.push({ ...item, qty: 1 });
     }
     this.save(items);
-    Toast.show(`${item.name} added to cart 🛒`, 'success');
+    Toast.show(`${item.name} added to cart`, 'cart');
   },
 
   remove(id) {
@@ -101,8 +101,14 @@ const Toast = {
   show(msg, type = 'success', duration = 3000) {
     if (!this.container) this.init();
 
-    const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️', cart: '🛒' };
-    const icon  = icons[type] || icons.success;
+    const icons = {
+      success: '<i class="fa-solid fa-circle-check"></i>',
+      error:   '<i class="fa-solid fa-circle-xmark"></i>',
+      warning: '<i class="fa-solid fa-triangle-exclamation"></i>',
+      info:    '<i class="fa-solid fa-circle-info"></i>',
+      cart:    '<i class="fa-solid fa-cart-shopping"></i>'
+    };
+    const icon = icons[type] || icons.success;
 
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
@@ -144,7 +150,9 @@ const DarkMode = {
   apply(isDark) {
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     document.querySelectorAll('.dark-toggle').forEach(btn => {
-      btn.textContent = isDark ? '☀️' : '🌙';
+      btn.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
       btn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
     });
   }
@@ -166,16 +174,18 @@ const Navbar = {
     if (toggle && drawer) {
       toggle.addEventListener('click', () => {
         const open = drawer.classList.toggle('open');
-        toggle.classList.toggle('open', open);
         document.body.style.overflow = open ? 'hidden' : '';
+        const icon = toggle.querySelector('i');
+        if (icon) icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
       });
 
       // Close on link click
       drawer.querySelectorAll('a').forEach(a => {
         a.addEventListener('click', () => {
           drawer.classList.remove('open');
-          toggle.classList.remove('open');
           document.body.style.overflow = '';
+          const icon = toggle.querySelector('i');
+          if (icon) icon.className = 'fa-solid fa-bars';
         });
       });
     }
@@ -248,12 +258,15 @@ function starRating(rating) {
 
 /* ─── GENERATE FOOD CARD HTML ────────────────────────────────── */
 function generateFoodCard(item, showAddBtn = true) {
+  const iconStyle = `color:${item.catColor || '#FF4500'}`;
   return `
   <div class="food-card" data-id="${item.id}">
     <div class="food-img-wrap" style="background:${item.catBg || 'linear-gradient(135deg,#FFF,#F5F5F5)'}">
-      <div class="food-emoji-img" style="font-size:4rem">${item.emoji}</div>
+      <div class="food-emoji-img">
+        <i class="fa-solid ${item.faIcon || 'fa-utensils'}" style="${iconStyle}"></i>
+      </div>
       <div class="food-veg-badge ${item.veg ? 'veg' : 'nonveg'}"></div>
-      ${item.popular ? '<span class="popular-tag">🔥 Popular</span>' : ''}
+      ${item.popular ? '<span class="popular-tag"><i class="fa-solid fa-fire"></i> Popular</span>' : ''}
     </div>
     <div class="food-body">
       <div class="food-name" title="${item.name}">${item.name}</div>
@@ -262,10 +275,11 @@ function generateFoodCard(item, showAddBtn = true) {
         <div>
           <div class="food-price">₹${item.price}</div>
           <div class="food-rating">
-            <span class="star">★</span> ${item.rating} <span style="color:var(--text-muted)">(${item.votes})</span>
+            <i class="fa-solid fa-star star"></i> ${item.rating}
+            <span style="color:var(--text-muted)">(${item.votes})</span>
           </div>
         </div>
-        ${showAddBtn ? `<button class="add-btn" onclick="addToCartFromCard('${item.id}', this)" aria-label="Add ${item.name} to cart">+</button>` : ''}
+        ${showAddBtn ? `<button class="add-btn" onclick="addToCartFromCard('${item.id}', this)" aria-label="Add ${item.name} to cart"><i class="fa-solid fa-plus"></i></button>` : ''}
       </div>
     </div>
   </div>`;
@@ -278,7 +292,7 @@ function addToCartFromCard(itemId, btn) {
 
   // Visual feedback on button
   btn.classList.add('added');
-  btn.innerHTML = '✓';
+  btn.innerHTML = '<i class="fa-solid fa-check"></i>';
   btn.disabled = true;
 
   // Ripple effect
@@ -293,11 +307,11 @@ function addToCartFromCard(itemId, btn) {
   btn.style.overflow = 'hidden';
   btn.appendChild(ripple);
 
-  Cart.add({ id: item.id, name: item.name, price: item.price, emoji: item.emoji, category: item.category });
+  Cart.add({ id: item.id, name: item.name, price: item.price, faIcon: item.faIcon, category: item.category, catColor: item.catColor });
 
   setTimeout(() => {
     btn.classList.remove('added');
-    btn.innerHTML = '+';
+    btn.innerHTML = '<i class="fa-solid fa-plus"></i>';
     btn.disabled = false;
     ripple.remove();
   }, 1200);

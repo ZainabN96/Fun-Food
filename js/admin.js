@@ -13,12 +13,20 @@ let notificationSound = null;
 
 const STATUS_OPTIONS = ['received', 'preparing', 'ready', 'delivering', 'delivered', 'cancelled'];
 const STATUS_LABELS = {
-  received:   '📋 Received',
-  preparing:  '👨‍🍳 Preparing',
-  ready:      '✅ Ready',
-  delivering: '🛵 Out for Delivery',
-  delivered:  '🎉 Delivered',
-  cancelled:  '❌ Cancelled'
+  received:   'Received',
+  preparing:  'Preparing',
+  ready:      'Ready',
+  delivering: 'Out for Delivery',
+  delivered:  'Delivered',
+  cancelled:  'Cancelled'
+};
+const STATUS_ICONS = {
+  received:   'fa-clipboard-list',
+  preparing:  'fa-fire',
+  ready:      'fa-circle-check',
+  delivering: 'fa-motorcycle',
+  delivered:  'fa-house',
+  cancelled:  'fa-xmark'
 };
 
 /* ─── CHECK ADMIN AUTH ───────────────────────────────────────── */
@@ -78,7 +86,7 @@ function showNewOrderNotification(count) {
 
   const notif = document.createElement('div');
   notif.className = 'new-order-notification';
-  notif.innerHTML = `🔔 ${count} new order${count > 1 ? 's' : ''} received!`;
+  notif.innerHTML = `<i class="fa-solid fa-bell"></i> ${count} new order${count > 1 ? 's' : ''} received!`;
   document.body.appendChild(notif);
 
   // Browser notification
@@ -117,7 +125,7 @@ function renderOrders() {
   if (filtered.length === 0) {
     container.innerHTML = `
       <div style="text-align:center;padding:3rem 1rem;color:#7A6860">
-        <div style="font-size:3rem;margin-bottom:.75rem">📭</div>
+        <div style="font-size:3rem;margin-bottom:.75rem"><i class="fa-solid fa-inbox"></i></div>
         <p style="font-weight:700">${currentFilter === 'all' ? 'No orders yet' : `No ${currentFilter} orders`}</p>
       </div>`;
     return;
@@ -130,27 +138,27 @@ function renderOrders() {
         <span class="order-time">${formatTime(order.createdAt)}</span>
       </div>
       <div class="order-customer">
-        👤 ${order.customer?.name || 'N/A'} &nbsp;|&nbsp; 📞 ${order.customer?.phone || 'N/A'}
+        <i class="fa-solid fa-user"></i> ${order.customer?.name || 'N/A'} &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> ${order.customer?.phone || 'N/A'}
       </div>
       <div style="font-size:.78rem;color:#7A6860;margin-bottom:.4rem">
-        📍 ${(order.customer?.address || '').substring(0, 60)}${order.customer?.address?.length > 60 ? '…' : ''}
+        <i class="fa-solid fa-location-dot"></i> ${(order.customer?.address || '').substring(0, 60)}${order.customer?.address?.length > 60 ? '…' : ''}
       </div>
       <div class="order-items-preview">
-        🛒 ${(order.items || []).map(i => `${i.name} ×${i.qty}`).join(', ').substring(0, 80)}
+        <i class="fa-solid fa-cart-shopping"></i> ${(order.items || []).map(i => `${i.name} ×${i.qty}`).join(', ').substring(0, 80)}
       </div>
       <div class="order-card-footer">
         <div>
           <div class="order-total">₹${order.total}</div>
-          <div style="font-size:.75rem;color:#7A6860;margin-top:.15rem">${order.payment === 'cod' ? '💵 COD' : '📱 UPI'}</div>
+          <div style="font-size:.75rem;color:#7A6860;margin-top:.15rem">${order.payment === 'cod' ? '<i class="fa-solid fa-money-bill-wave"></i> COD' : '<i class="fa-brands fa-google-pay"></i> UPI'}</div>
         </div>
         <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
           <select class="status-select" data-order="${order.orderId}" onchange="updateOrderStatus('${order.orderId}', this.value)">
             ${STATUS_OPTIONS.map(s => `<option value="${s}" ${s === order.status ? 'selected' : ''}>${STATUS_LABELS[s]}</option>`).join('')}
           </select>
-          <span class="status-badge ${order.status}">${STATUS_LABELS[order.status]?.replace(/^.*\s/, '') || order.status}</span>
+          <span class="status-badge ${order.status}"><i class="fa-solid ${STATUS_ICONS[order.status] || 'fa-circle'}"></i> ${STATUS_LABELS[order.status] || order.status}</span>
         </div>
       </div>
-      ${order.customer?.notes ? `<div style="font-size:.78rem;color:#B09A90;margin-top:.5rem;padding-top:.5rem;border-top:1px solid #3A2820">📝 Note: ${order.customer.notes}</div>` : ''}
+      ${order.customer?.notes ? `<div style="font-size:.78rem;color:#B09A90;margin-top:.5rem;padding-top:.5rem;border-top:1px solid #3A2820"><i class="fa-solid fa-note-sticky"></i> Note: ${order.customer.notes}</div>` : ''}
     </div>`).join('');
 }
 
@@ -178,7 +186,7 @@ async function updateOrderStatus(orderId, newStatus) {
     const badge = document.querySelector(`#order-${orderId} .status-badge`);
     if (badge) {
       badge.className = `status-badge ${newStatus}`;
-      badge.textContent = STATUS_LABELS[newStatus]?.replace(/^.*\s/, '') || newStatus;
+      badge.innerHTML = `<i class="fa-solid ${STATUS_ICONS[newStatus] || 'fa-circle'}"></i> ${STATUS_LABELS[newStatus] || newStatus}`;
     }
 
     Toast.show(`Order ${orderId} updated to "${STATUS_LABELS[newStatus]}"`, 'success');

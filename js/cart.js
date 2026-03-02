@@ -37,7 +37,9 @@ function renderCart() {
   listEl.innerHTML = items.map(item => `
     <div class="cart-item" id="cart-item-${item.id}">
       <div class="cart-item-img" style="background:${getCatBg(item.category)}">
-        ${item.emoji}
+        ${item.faIcon
+          ? `<i class="fa-solid ${item.faIcon}" style="font-size:1.6rem;color:${item.catColor || getCatColor(item.category)}"></i>`
+          : '<i class="fa-solid fa-utensils" style="font-size:1.6rem;color:#FF4500"></i>'}
       </div>
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
@@ -55,6 +57,11 @@ function renderCart() {
     </div>`).join('');
 
   updateSummary();
+}
+
+function getCatColor(catId) {
+  const colorMap = { tea:'#D97706', coffee:'#78350F', maggi:'#DC2626', bread:'#B45309', sandwich:'#16A34A', pizza:'#EF4444', rice:'#F59E0B', pasta:'#7C3AED', burger:'#FF4500' };
+  return colorMap[catId] || '#FF4500';
 }
 
 function getCatBg(catId) {
@@ -130,7 +137,7 @@ function updateSummary() {
     const threshold = RESTAURANT_INFO?.freeDeliveryAbove || 299;
     const remaining = threshold - subtotal;
     freeDelivHint.style.display = subtotal > 0 && subtotal < threshold ? '' : 'none';
-    freeDelivHint.textContent = `Add ₹${remaining} more for free delivery 🚀`;
+    freeDelivHint.innerHTML = `<i class="fa-solid fa-truck"></i> Add ₹${remaining} more for free delivery!`;
   }
 
   // Disable order btn if cart empty
@@ -219,7 +226,7 @@ async function placeOrder() {
   if (btn) {
     btn.disabled = true;
     btn.classList.add('loading');
-    btn.innerHTML = '<span style="animation:spin 1s linear infinite;display:inline-block">⟳</span> Placing Order...';
+    btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Placing Order...';
   }
 
   const subtotal  = Cart.subtotal();
@@ -263,7 +270,7 @@ async function placeOrder() {
     if (btn) {
       btn.disabled = false;
       btn.classList.remove('loading');
-      btn.innerHTML = '🛒 Place Order';
+      btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Place Order';
     }
   }
 }
@@ -308,20 +315,23 @@ function goToTracking() {
 
 /* ─── CONFETTI ───────────────────────────────────────────────── */
 function launchConfetti() {
-  const emojis = ['🎉', '🎊', '🍔', '🎈', '⭐', '✨', '🎁'];
+  const confettiColors = ['#FF4500','#FF6B35','#22C55E','#3B82F6','#F59E0B','#EC4899','#8B5CF6'];
+  const confettiShapes = ['★', '●', '◆', '▲', '❤', '✦', '◉'];
   for (let i = 0; i < 20; i++) {
     setTimeout(() => {
       const el = document.createElement('div');
+      const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
       el.style.cssText = `
         position:fixed;
         left:${Math.random() * 100}vw;
         top:-2rem;
         font-size:${1.5 + Math.random() * 2}rem;
+        color:${color};
         z-index:99999;
         pointer-events:none;
         animation:fall ${2 + Math.random() * 2}s ease-in forwards;
       `;
-      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.textContent = confettiShapes[Math.floor(Math.random() * confettiShapes.length)];
 
       // Add fall animation
       const style = document.createElement('style');
