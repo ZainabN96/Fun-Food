@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact The Fun Food — Call, visit, or send a message. We're always here!">
+  <title>Contact — The Fun Food 📞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="./index.html" class="nav-logo">
+      <img src="./images/logo.png" alt="Fun Food Logo" onerror="this.style.display='none'">
+      <div class="logo-text">The Fun Food <span>Fast • Fresh • Fun</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="./index.html">Home</a>
+      <a href="./menu.html">Menu</a>
+      <a href="./cart.html">Cart</a>
+      <a href="./tracking.html">Track Order</a>
+      <a href="./contact.html" class="active">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="dark-toggle">🌙</button>
+      <a href="./cart.html" class="cart-btn">
+        🛒 <span class="cart-count" style="display:none">0</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="./index.html"><span>🏠</span> Home</a>
+  <a href="./menu.html"><span>🍽️</span> Menu</a>
+  <a href="./cart.html"><span>🛒</span> My Cart</a>
+  <a href="./tracking.html"><span>🛵</span> Track Order</a>
+  <a href="./contact.html"><span>📞</span> Contact Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>📞 Contact Us</h1>
+  <p>We'd love to hear from you!</p>
+</div>
+
+<main class="contact-page" style="padding-bottom:5rem">
+  <div class="contact-grid container">
+
+    <!-- Left: Contact Info -->
+    <div>
+      <div class="contact-info-card animate-on-scroll">
+        <h2 style="font-size:1.2rem;margin-bottom:1rem">Get in Touch</h2>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <h4>Our Location</h4>
+            <p>123, MG Road, Near City Center Mall,<br>Pune, Maharashtra 411001</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <h4>Phone Number</h4>
+            <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+            <p style="font-size:.78rem;color:var(--text-muted)">Mon–Sun: 9 AM – 11 PM</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <h4>Email Us</h4>
+            <p><a href="mailto:hello@thefunfood.in">hello@thefunfood.in</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">⏰</div>
+          <div class="contact-item-text">
+            <h4>Opening Hours</h4>
+            <p>Monday – Sunday<br>9:00 AM – 11:00 PM</p>
+          </div>
+        </div>
+
+        <div class="contact-item" style="border-bottom:none">
+          <div class="contact-item-icon">💬</div>
+          <div class="contact-item-text">
+            <h4>WhatsApp</h4>
+            <p><a href="https://wa.me/919876543210" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="contact-info-card animate-on-scroll" style="margin-top:1rem">
+        <h3 style="font-size:.95rem;margin-bottom:.75rem">Follow Us</h3>
+        <div class="social-links">
+          <a href="#" class="social-link fb" title="Facebook">f</a>
+          <a href="#" class="social-link ig" title="Instagram">📷</a>
+          <a href="#" class="social-link wa" title="WhatsApp">💬</a>
+          <a href="#" class="social-link yt" title="YouTube">▶</a>
+        </div>
+        <p style="font-size:.82rem;color:var(--text-secondary);margin-top:.75rem">
+          Follow us for daily specials, offers & behind-the-scenes!
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Form + Map -->
+    <div>
+      <!-- Contact Form -->
+      <div class="contact-form-card animate-on-scroll">
+        <h3>Send us a Message 💌</h3>
+        <form id="contact-form" onsubmit="handleContactForm(event)">
+          <div class="input-group">
+            <label for="cf-name">Your Name</label>
+            <input type="text" id="cf-name" class="form-input" placeholder="Enter your name" required>
+          </div>
+          <div class="input-group">
+            <label for="cf-phone">Phone Number</label>
+            <input type="tel" id="cf-phone" class="form-input" placeholder="10-digit mobile" maxlength="10">
+          </div>
+          <div class="input-group">
+            <label for="cf-email">Email (Optional)</label>
+            <input type="email" id="cf-email" class="form-input" placeholder="your@email.com">
+          </div>
+          <div class="input-group">
+            <label for="cf-subject">Subject</label>
+            <select id="cf-subject" class="form-input">
+              <option value="">Select a subject</option>
+              <option value="order">Order Issue</option>
+              <option value="feedback">Feedback / Review</option>
+              <option value="menu">Menu Inquiry</option>
+              <option value="catering">Bulk / Catering Order</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" class="form-input form-textarea" placeholder="Tell us what's on your mind..." rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">
+            Send Message 📨
+          </button>
+        </form>
+      </div>
+
+      <!-- Google Maps Embed -->
+      <div class="map-embed animate-on-scroll" style="margin-top:1rem">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.920960505649!2d73.87364281489693!3d18.51916968740695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c057573f7c77%3A0xdc5ea89dcbe66e42!2sMG%20Road%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890"
+          width="100%" height="250"
+          style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="The Fun Food Location">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><span>🍔</span> The Fun Food</div>
+        <p>Serving happiness, one bite at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./menu.html">Menu</a></li>
+          <li><a href="./cart.html">Cart</a></li>
+          <li><a href="./tracking.html">Track Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+          <li><a href="mailto:hello@thefunfood.in">✉️ hello@thefunfood.in</a></li>
+          <li style="color:rgba(255,255,255,.6);font-size:.85rem">📍 MG Road, Pune</li>
+          <li style="color:rgba(255,255,255,.6);font-size:.85rem">⏰ 9 AM – 11 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 The Fun Food. All rights reserved.</span>
+      <a href="./admin/login.html">Admin Panel</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <a href="./index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span> Home</a>
+  <a href="./menu.html" class="bottom-nav-item"><span class="nav-icon">🍽️</span> Menu</a>
+  <a href="./cart.html" class="bottom-nav-item bottom-nav-cart">
+    <span class="nav-icon">🛒</span> Cart
+    <span class="cart-dot" style="display:none">0</span>
+  </a>
+  <a href="./tracking.html" class="bottom-nav-item"><span class="nav-icon">🛵</span> Track</a>
+  <a href="./contact.html" class="bottom-nav-item active"><span class="nav-icon">📞</span> Contact</a>
+</nav>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="./js/menu-data.js"></script>
+<script src="./js/app.js"></script>
+<script>
+  function handleContactForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+    if (!name || !message) { Toast.show('Please fill in required fields', 'warning'); return; }
+
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    // Simulate sending (in production, POST to an API endpoint)
+    setTimeout(() => {
+      Toast.show(`Thanks ${name}! We'll get back to you soon 😊`, 'success', 4000);
+      e.target.reset();
+      btn.disabled = false;
+      btn.textContent = 'Send Message 📨';
+    }, 1200);
+  }
+</script>
+</body>
+</html>

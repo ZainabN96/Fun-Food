@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your Cart — The Fun Food. Review your order and checkout.">
+  <title>My Cart — The Fun Food </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="./index.html" class="nav-logo">
+      <img src="./images/logo.png" alt="Fun Food Logo" onerror="this.style.display='none'">
+      <div class="logo-text">The Fun Food <span>Fast • Fresh • Fun</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="./index.html">Home</a>
+      <a href="./menu.html">Menu</a>
+      <a href="./cart.html" class="active">Cart</a>
+      <a href="./tracking.html">Track Order</a>
+      <a href="./contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="dark-toggle">🌙</button>
+      <a href="./cart.html" class="cart-btn">
+        🛒 Cart <span class="cart-count" style="display:none">0</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="./index.html"><span>🏠</span> Home</a>
+  <a href="./menu.html"><span>🍽️</span> Menu</a>
+  <a href="./cart.html"><span>🛒</span> My Cart</a>
+  <a href="./tracking.html"><span>🛵</span> Track Order</a>
+  <a href="./contact.html"><span>📞</span> Contact Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>🛒 My Cart</h1>
+  <p id="cart-item-count">Loading...</p>
+</div>
+
+<!-- MAIN -->
+<main class="cart-page">
+
+  <!-- EMPTY CART STATE -->
+  <div id="cart-empty" class="empty-cart" style="display:none">
+    <div class="empty-icon">🛒</div>
+    <h3>Your cart is empty!</h3>
+    <p>Add some delicious items to get started</p>
+    <a href="./menu.html" class="btn btn-primary btn-lg">Browse Menu 🍔</a>
+  </div>
+
+  <!-- CART CONTENT -->
+  <div id="cart-content" class="cart-layout container" style="display:none">
+    <!-- Left: Cart Items -->
+    <div class="cart-items-section">
+      <div class="cart-header">
+        <h2>Cart Items</h2>
+        <button class="clear-cart-btn" onclick="clearCart()">🗑️ Clear Cart</button>
+      </div>
+
+      <div id="cart-items-list"></div>
+
+      <!-- Free delivery hint -->
+      <div id="free-delivery-hint" style="display:none;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#16A34A;padding:.6rem 1rem;border-radius:var(--r-sm);font-size:.82rem;font-weight:700;margin-top:.5rem">
+        🚚 Loading...
+      </div>
+
+      <!-- Add More Items -->
+      <a href="./menu.html" class="btn btn-ghost" style="margin-top:1rem;width:100%">
+        + Add More Items
+      </a>
+    </div>
+
+    <!-- Right: Summary + Checkout -->
+    <div class="summary-col">
+      <!-- Coupon Code -->
+      <div class="coupon-wrap">
+        <input type="text" id="coupon-input" class="coupon-input" placeholder="Enter coupon code" maxlength="20">
+        <button id="coupon-apply-btn" class="btn btn-primary btn-sm">Apply</button>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <div class="summary-title">📋 Order Summary</div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₹0</span>
+        </div>
+        <div class="summary-row" id="coupon-row" style="display:none">
+          <span>Coupon Discount <button onclick="removeCoupon()" style="background:none;border:none;color:var(--primary);cursor:pointer;font-size:.8rem">(Remove)</button></span>
+          <span id="summary-coupon" style="color:var(--accent)">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Charge</span>
+          <span id="summary-delivery">₹30</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="summary-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- Delivery Info -->
+      <div class="delivery-info">
+        <h3>🚚 Delivery Details</h3>
+        <div class="input-group">
+          <label for="customer-name">Your Name *</label>
+          <input type="text" id="customer-name" class="form-input" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div class="input-group">
+          <label for="customer-phone">Phone Number *</label>
+          <input type="tel" id="customer-phone" class="form-input" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel">
+        </div>
+        <div class="input-group">
+          <label for="customer-address">Delivery Address *</label>
+          <textarea id="customer-address" class="form-input form-textarea" placeholder="Flat/House no, Street, Area, Landmark" autocomplete="address-line1"></textarea>
+        </div>
+        <div class="input-group">
+          <label for="order-notes">Special Instructions (Optional)</label>
+          <input type="text" id="order-notes" class="form-input" placeholder="e.g. Less spicy, extra sauce...">
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="payment-section">
+        <h3>💳 Payment Method</h3>
+        <div class="payment-options">
+          <div class="payment-option active" data-method="cod" onclick="selectPayment('cod')">
+            <span class="pay-icon">💵</span>
+            <div class="pay-name">Cash on Delivery</div>
+          </div>
+          <div class="payment-option" data-method="upi" onclick="selectPayment('upi')">
+            <span class="pay-icon">📱</span>
+            <div class="pay-name">UPI Payment</div>
+          </div>
+        </div>
+
+        <!-- UPI Details (shown when UPI selected) -->
+        <div id="upi-input-wrap" class="upi-input-wrap" style="display:none">
+          <label>UPI ID</label>
+          <input type="text" id="upi-id" class="form-input" placeholder="yourname@upi" autocomplete="off">
+          <div style="margin-top:.5rem;padding:.75rem;background:rgba(255,69,0,.06);border-radius:var(--r-sm);font-size:.8rem;color:var(--text-secondary)">
+            <strong>Pay to:</strong> funfood@upi<br>
+            <strong>Amount:</strong> <span id="upi-amount">₹0</span><br>
+            <em>Complete payment & place order</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place Order Button -->
+      <button id="place-order-btn" class="place-order-btn" onclick="placeOrder()">
+        🛒 Place Order
+      </button>
+
+      <p style="text-align:center;font-size:.75rem;color:var(--text-muted);margin-top:.5rem">
+        By placing an order you agree to our terms & conditions
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- ORDER CONFIRMATION MODAL -->
+<div class="modal-overlay hidden" id="order-modal">
+  <div class="modal-card">
+    <div class="modal-success-icon">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your delicious food is being prepared. Track your order in real-time!</p>
+    <div class="modal-order-id" id="modal-order-id">FF000000</div>
+    <p style="font-size:.82rem;color:var(--text-secondary);margin-bottom:1rem">
+      Total: <strong id="modal-order-total">₹0</strong> •
+      Redirecting in <strong id="modal-countdown">5</strong>s...
+    </p>
+    <div class="modal-actions">
+      <button id="modal-track-btn" class="btn btn-primary">
+        🛵 Track My Order
+      </button>
+      <button id="modal-close-btn" class="btn btn-ghost" onclick="closeModal()">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="padding-bottom:6rem">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 The Fun Food.</span>
+      <a href="./menu.html">← Continue Shopping</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <a href="./index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span> Home</a>
+  <a href="./menu.html" class="bottom-nav-item"><span class="nav-icon">🍽️</span> Menu</a>
+  <a href="./cart.html" class="bottom-nav-item active bottom-nav-cart">
+    <span class="nav-icon">🛒</span> Cart
+    <span class="cart-dot" style="display:none">0</span>
+  </a>
+  <a href="./tracking.html" class="bottom-nav-item"><span class="nav-icon">🛵</span> Track</a>
+  <a href="./contact.html" class="bottom-nav-item"><span class="nav-icon">📞</span> Contact</a>
+</nav>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="./js/menu-data.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/cart.js"></script>
+<script>
+  // Sync UPI amount with total
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new MutationObserver(() => {
+      const totalEl = document.getElementById('summary-total');
+      const upiAmtEl = document.getElementById('upi-amount');
+      if (totalEl && upiAmtEl) upiAmtEl.textContent = totalEl.textContent;
+    });
+    const totalEl = document.getElementById('summary-total');
+    if (totalEl) observer.observe(totalEl, { childList: true });
+  });
+</script>
+</body>
+</html>
